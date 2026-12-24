@@ -1,323 +1,382 @@
-import type { PointerEvent } from 'react';
+import { useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 
-const pointerLight = (event: PointerEvent<HTMLDivElement>) => {
-  if (
-    event.pointerType !== 'mouse' ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
-    return;
-  const bounds = event.currentTarget.getBoundingClientRect();
-  event.currentTarget.style.setProperty(
-    '--pointer-x',
-    ((event.clientX - bounds.left) / bounds.width) * 100 + '%',
-  );
-  event.currentTarget.style.setProperty(
-    '--pointer-y',
-    ((event.clientY - bounds.top) / bounds.height) * 100 + '%',
-  );
-};
+const neuraTools = [
+  { id: 'rag', label: 'AST RAG Search', detail: 'Python AST chunking → ChromaDB vector lookup' },
+  { id: 'edit', label: 'File Patch', detail: 'Scoped file inspection & source editing tools' },
+  {
+    id: 'docker',
+    label: 'Docker Sandbox',
+    detail: 'Resource-limited isolated execution container',
+  },
+  { id: 'test', label: 'Test Runner', detail: 'Automated suite verification inside sandbox' },
+  { id: 'pr', label: 'GitHub / Jira PR', detail: 'Webhook intake → branch diff & pull request' },
+];
 
-export function NetworkVisual() {
-  return (
-    <div
-      className="network-visual"
-      onPointerMove={pointerLight}
-      onPointerLeave={(event) => {
-        event.currentTarget.style.removeProperty('--pointer-x');
-        event.currentTarget.style.removeProperty('--pointer-y');
-      }}
-      aria-label="Diagram of a client connected to sync, API, data, and infrastructure services"
-      role="img"
-    >
-      <div className="network-label top">
-        SYSTEM MAP <span>LIVE ARCHITECTURE</span>
-      </div>
-      <svg
-        className="network-lines"
-        viewBox="0 0 600 600"
-        preserveAspectRatio="xMidYMid meet"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="network-stroke">
-            <stop stopColor="#48d4be" />
-            <stop offset="1" stopColor="#7083e8" />
-          </linearGradient>
-        </defs>
-        <circle cx="300" cy="300" r="212" fill="none" stroke="#254942" strokeDasharray="2 9" />
-        <circle cx="300" cy="300" r="137" fill="none" stroke="#254942" strokeDasharray="2 9" />
-        <path
-          className="network-path"
-          d="M300 300 L154 188 M300 300 L445 161 M300 300 L452 407 M300 300 L160 421 M154 188 L445 161 M452 407 L160 421"
-          fill="none"
-          stroke="url(#network-stroke)"
-          strokeWidth="1.4"
-        />
-        <circle
-          className="pulse-core"
-          cx="300"
-          cy="300"
-          r="71"
-          fill="#0e2424"
-          stroke="#4adac6"
-          strokeWidth="1.5"
-        />
-        <circle cx="300" cy="300" r="52" fill="#102e2d" stroke="#416861" />
-        <circle cx="154" cy="188" r="6" fill="#52dbc5" />
-        <circle cx="445" cy="161" r="6" fill="#7e91ec" />
-        <circle cx="452" cy="407" r="6" fill="#52dbc5" />
-        <circle cx="160" cy="421" r="6" fill="#7e91ec" />
-      </svg>
-      <div className="network-center">
-        <span>CORE</span>
-        <strong>
-          G<span>.</span>
-        </strong>
-        <small>SYSTEMS / 01</small>
-      </div>
-      <span className="network-node node-api">
-        <b>01</b> API
-      </span>
-      <span className="network-node node-realtime">
-        <b>02</b> REALTIME
-      </span>
-      <span className="network-node node-data">
-        <b>03</b> DATA
-      </span>
-      <span className="network-node node-infra">
-        <b>04</b> INFRA
-      </span>
-      <div className="network-label bottom">
-        <span>DESIGNED TO CONNECT</span> ◉ 4 SERVICES ONLINE
-      </div>
-    </div>
-  );
-}
-
-// NeuraSWE: ReAct agent architecture visual
 export function NeuraSWEVisual() {
+  const reduced = useReducedMotion();
+  const [activeTool, setActiveTool] = useState(0);
+
   return (
     <div
-      className="visual-frame neuraswe-visual"
-      role="img"
-      aria-label="NeuraSWE architecture: GitHub and Jira webhooks, Redis job queue, ReAct agent loop with 10 tools, Docker execution sandbox, and pull request output"
+      className="blueprint-frame visual-neuraswe"
+      role="region"
+      aria-label="NeuraSWE architecture diagram: GitHub and Jira webhooks feed Redis/arq queue into a framework-free ReAct loop with 10 tools, ChromaDB AST RAG, Docker execution sandbox, and Socket.IO streaming"
     >
-      <div className="visual-topbar">
-        <span>
-          <i />
-          <i />
-          <i />
-        </span>
-        <span>NEURASWE / REACT AGENT</span>
-        <span>10 TOOLS</span>
+      <div className="blueprint-bar">
+        <div className="bar-dots" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <span className="bar-title">NEURASWE // REACT AGENT TOPOLOGY</span>
+        <span className="bar-tag tag-cyan">10 TOOLS · NO FRAMEWORK</span>
       </div>
-      <div className="ns-diagram">
-        <div className="ns-top">
-          <div className="ns-source">
-            <small>TRIGGER</small>
+
+      <div className="ns-canvas">
+        <div className="ns-intake-row">
+          <div className="ns-chip">
+            <small>WEBHOOK</small>
             <strong>GitHub Issue</strong>
           </div>
-          <div className="ns-sep">+</div>
-          <div className="ns-source">
-            <small>TRIGGER</small>
-            <strong>Jira Webhook</strong>
+          <span className="ns-link-line" aria-hidden="true" />
+          <div className="ns-chip ns-chip-queue">
+            <small>JOB QUEUE</small>
+            <strong>Redis / arq</strong>
+          </div>
+          <span className="ns-link-line" aria-hidden="true" />
+          <div className="ns-chip">
+            <small>WEBHOOK</small>
+            <strong>Jira Ticket</strong>
           </div>
         </div>
-        <div className="ns-arrow">↓</div>
-        <div className="ns-queue">
-          <small>QUEUE</small>
-          <strong>Redis / arq</strong>
+
+        <div className="ns-orchestrator">
+          <div className="ns-loop-head">
+            <span className={`ns-pulse ${reduced ? '' : 'is-animated'}`} aria-hidden="true" />
+            <strong>ReAct Loop (No LangChain)</strong>
+            <small>Gemini · Groq · OpenRouter · Ollama</small>
+          </div>
+          <div className="ns-tool-grid" role="list" aria-label="NeuraSWE core tools">
+            {neuraTools.map((tool, index) => (
+              <button
+                key={tool.id}
+                type="button"
+                className={`ns-tool-btn ${activeTool === index ? 'is-active' : ''}`}
+                onMouseEnter={() => setActiveTool(index)}
+                onFocus={() => setActiveTool(index)}
+                onClick={() => setActiveTool(index)}
+              >
+                <span className="ns-tool-idx">0{index + 1}</span>
+                <span>{tool.label}</span>
+              </button>
+            ))}
+          </div>
+          <div className="ns-tool-readout" aria-live="polite">
+            <span className="readout-prefix">TOOL_SPEC &gt;</span>
+            <span>{neuraTools[activeTool].detail}</span>
+          </div>
         </div>
-        <div className="ns-arrow">↓</div>
-        <div className="ns-core">
-          <div className="ns-loop">
-            <span className="ns-loop-label">ReAct Loop</span>
-            <div className="ns-tools">
-              <span>RAG Search</span>
-              <span>AST Chunk</span>
-              <span>Write File</span>
-              <span>Run Tests</span>
-              <span>Open PR</span>
+
+        <div className="ns-footer-row">
+          <div className="ns-sandbox-pill">
+            <small>TEST GATE · ~77 PYTEST</small>
+            <strong>Docker Sandbox → PR</strong>
+          </div>
+          <div className="ns-stream-pill">
+            <small>RESILIENCE · STREAM</small>
+            <strong>429 Cooldown · Socket.IO</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function CodeCollabVisual() {
+  const reduced = useReducedMotion();
+
+  return (
+    <div
+      className="blueprint-frame visual-codecollab"
+      role="img"
+      aria-label="CodeCollab collaborative editor schematic: Monaco Editor bound to Yjs CRDT syncing via Node.js WebSocket and Redis Pub/Sub alongside Spring Boot API, MongoDB, and WebRTC media"
+    >
+      <div className="blueprint-bar">
+        <div className="bar-dots" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <span className="bar-title">CODECOLLAB // CRDT WORKSPACE</span>
+        <span className="bar-tag tag-lime">YJS · WEBRTC · REDIS</span>
+      </div>
+
+      <div className="cc-workbench">
+        <aside className="cc-sidebar" aria-hidden="true">
+          <span className="cc-side-head">EXPLORER</span>
+          <div className="cc-tree-item is-folder">▾ src/collab</div>
+          <div className="cc-tree-item is-active">◈ crdt-sync.ts</div>
+          <div className="cc-tree-item">◈ presence.ts</div>
+          <div className="cc-tree-item">◈ webrtc-peer.ts</div>
+          <div className="cc-presence-box">
+            <span className="cc-side-head">SESSION</span>
+            <div className="cc-avatars">
+              <span className="cc-avatar av-lime">G</span>
+              <span className="cc-avatar av-cyan">A</span>
+              <span className="cc-avatar av-silver">R</span>
+            </div>
+            <small>3 cursors synced</small>
+          </div>
+        </aside>
+
+        <div className="cc-editor" aria-hidden="true">
+          <div className="cc-tabs">
+            <span className="cc-tab is-open">crdt-sync.ts</span>
+            <span className="cc-tab">room-rbac.java</span>
+          </div>
+          <div className="cc-code">
+            <p>
+              <b>01</b> <i className="tok-kw">const</i> doc = <i className="tok-kw">new</i>{' '}
+              <i className="tok-fn">Y.Doc</i>();
+            </p>
+            <p>
+              <b>02</b> <i className="tok-kw">const</i> provider ={' '}
+              <i className="tok-fn">connectSyncNode</i>(roomId, {'{'}
+            </p>
+            <p className="cc-line-highlight">
+              <b>03</b> &nbsp;&nbsp;fanout: <i className="tok-str">&apos;redis-pubsub&apos;</i>,
+              <span className={`cc-cursor cur-lime ${reduced ? '' : 'is-animated'}`}>G</span>
+            </p>
+            <p>
+              <b>04</b> &nbsp;&nbsp;media: <i className="tok-str">&apos;webrtc-mesh&apos;</i>,
+            </p>
+            <p>
+              <b>05</b> &nbsp;&nbsp;domainApi: <i className="tok-str">&apos;spring-boot&apos;</i>,
+              <span className={`cc-cursor cur-cyan ${reduced ? '' : 'is-animated'}`}>A</span>
+            </p>
+            <p>
+              <b>06</b> {'}'});
+            </p>
+            <p>
+              <b>07</b> <i className="tok-fn">bindMonaco</i>(editor, doc.
+              <i className="tok-fn">getText</i>(<i className="tok-str">&apos;code&apos;</i>));
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="cc-plane-strip" aria-hidden="true">
+        <div>
+          <small>EDIT PLANE</small>
+          <strong>Monaco + Yjs → Node WS ↔ Redis Pub/Sub</strong>
+        </div>
+        <div>
+          <small>DOMAIN &amp; EXEC PLANE</small>
+          <strong>Spring Boot · OAuth2 · Redis 30 req/min</strong>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function FlashFlowVisual() {
+  const reduced = useReducedMotion();
+
+  return (
+    <div
+      className="blueprint-frame visual-flashflow"
+      role="img"
+      aria-label="FlashFlow distributed topology: NGINX Ingress routes to Express API Gateway with JWT verification, then Auth Service and Order Service; Order calls Stock Service backed by Redis DECRBY and persists to MongoDB with Kubernetes HPA"
+    >
+      <div className="blueprint-bar">
+        <div className="bar-dots" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <span className="bar-title">FLASHFLOW // SERVICE TOPOLOGY</span>
+        <span className="bar-tag tag-lime">4 SERVICES · K8S HPA</span>
+      </div>
+
+      <div className="ff-canvas">
+        <div className="ff-tier ff-tier-ingress">
+          <div className="ff-box ff-box-edge">
+            <small>01 // EDGE ROUTING</small>
+            <strong>NGINX Ingress → API Gateway</strong>
+            <span>Express · Edge JWT Verification</span>
+          </div>
+        </div>
+
+        <svg className="ff-wires" viewBox="0 0 400 44" aria-hidden="true">
+          <path
+            d="M200 0 V18 H100 V44"
+            fill="none"
+            stroke="rgba(166,176,186,0.35)"
+            strokeWidth="1.4"
+          />
+          <path
+            id="ff-order-wire"
+            d="M200 0 V18 H300 V44"
+            fill="none"
+            stroke="#C6FF4D"
+            strokeWidth="1.6"
+          />
+          {!reduced && (
+            <circle r="3" fill="#C6FF4D">
+              <animateMotion dur="1.7s" repeatCount="indefinite" path="M200 0 V18 H300 V44" />
+            </circle>
+          )}
+        </svg>
+
+        <div className="ff-tier ff-tier-services">
+          <div className="ff-box">
+            <small>02 // IDENTITY</small>
+            <strong>Auth Service</strong>
+            <span>MongoDB · Users</span>
+          </div>
+          <div className="ff-box ff-box-active">
+            <small>03 // CHECKOUT</small>
+            <strong>Order Service</strong>
+            <span>MongoDB · Orders</span>
+          </div>
+        </div>
+
+        <svg className="ff-wires ff-wires-short" viewBox="0 0 400 36" aria-hidden="true">
+          <path
+            d="M300 0 V18 H200 V36"
+            fill="none"
+            stroke="#55D9F5"
+            strokeWidth="1.6"
+            strokeDasharray="4 4"
+          />
+          {!reduced && (
+            <circle r="3" fill="#55D9F5">
+              <animateMotion dur="1.6s" repeatCount="indefinite" path="M300 0 V18 H200 V36" />
+            </circle>
+          )}
+        </svg>
+
+        <div className="ff-tier ff-tier-stock">
+          <div className="ff-box ff-box-redis">
+            <div>
+              <small>04 // INVENTORY CONTENTION</small>
+              <strong>Stock Service · Redis DECRBY / INCRBY</strong>
+              <span>Atomic reservation + INCRBY correction rejecting over-subscription</span>
+            </div>
+            <div className="ff-k8s-pills">
+              <span>CPU HPA</span>
+              <span>k6 LOAD</span>
             </div>
           </div>
-          <div className="ns-sandbox">
-            <small>DOCKER SANDBOX</small>
-            <span>resource-limited</span>
-            <div className="ns-sandbox-bar" />
-          </div>
         </div>
-        <div className="ns-arrow">↓</div>
-        <div className="ns-output">
-          <div className="ns-pr">
-            <small>OUTPUT</small>
-            <strong>Pull Request</strong>
-          </div>
-          <div className="ns-stream">
-            <small>STREAMING</small>
-            <strong>Socket.IO</strong>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function CodeVisual() {
-  return (
-    <div
-      className="visual-frame code-visual"
-      role="img"
-      aria-label="CodeCollab architecture: Monaco editor and Yjs connect to sync service, Redis, Spring Boot, and MongoDB"
-    >
-      <div className="visual-topbar">
-        <span>
-          <i />
-          <i />
-          <i />
-        </span>
-        <span>CODECOLLAB / SYNC ARCHITECTURE</span>
-        <span>⌘</span>
-      </div>
-      <div className="editor-layout">
-        <div className="editor-files">
-          <span>EXPLORER</span>
-          <p>⌄ workspace</p>
-          <p className="selected">◈ collaboration.ts</p>
-          <p>◈ presence.ts</p>
-          <p>◈ service.ts</p>
-        </div>
-        <div className="editor-code">
-          <div className="editor-tab">
-            collaboration.ts <span>×</span>
-          </div>
-          <div className="code-lines">
-            <p>
-              <b>01</b> <span className="syntax-violet">const</span> workspace ={' '}
-              <span className="syntax-teal">createRoom</span>({'{'}
-            </p>
-            <p>
-              <b>02</b> &nbsp; editor: <span className="syntax-gold">Monaco</span>,
-            </p>
-            <p>
-              <b>03</b> &nbsp; sync: <span className="syntax-gold">Yjs</span>,
-            </p>
-            <p>
-              <b>04</b> &nbsp; transport: <span className="syntax-gold">WebSocket</span>,
-            </p>
-            <p>
-              <b>05</b> {'}'});
-            </p>
-            <p>
-              <b>06</b>
-            </p>
-            <p>
-              <b>07</b> <span className="syntax-violet">await</span> workspace.
-              <span className="syntax-teal">connect</span>(); <span className="cursor-mark" />
-            </p>
-          </div>
-          <div className="editor-avatars">
-            <span>G</span>
-            <span>A</span>
-            <span>R</span>
-            <small>presence layer</small>
-          </div>
-        </div>
-      </div>
-      <div className="visual-flow">
-        <span>MONACO + YJS</span>
-        <i>→</i>
-        <span>SYNC SERVICE</span>
-        <i>→</i>
-        <span>REDIS</span>
-        <i>↔</i>
-        <span>SPRING + MONGO</span>
-      </div>
-    </div>
-  );
-}
-
-export function FlashVisual() {
-  return (
-    <div
-      className="visual-frame flash-visual"
-      role="img"
-      aria-label="FlashFlow architecture: clients enter an API gateway with JWT verification, then auth and order services; order service calls stock service backed by Redis and saves to MongoDB"
-    >
-      <div className="visual-topbar">
-        <span>FLASHFLOW / SERVICE TOPOLOGY</span>
-        <span>4 SERVICES</span>
-      </div>
-      <div className="flash-diagram">
-        <div className="flash-node incoming">
-          <small>01 / INGRESS</small>
-          <strong>API Gateway</strong>
-          <span>Express + JWT verify</span>
-        </div>
-        <div className="flash-connect vertical" />
-        <div className="flash-middle">
-          <div className="flash-node">
-            <small>02 / IDENTITY</small>
-            <strong>Auth Service</strong>
-            <span>MongoDB users</span>
-          </div>
-          <div className="flash-node">
-            <small>03 / PURCHASE</small>
-            <strong>Order Service</strong>
-            <span>MongoDB orders</span>
-          </div>
-        </div>
-        <div className="flash-connect vertical" />
-        <div className="flash-node stock">
-          <small>04 / INVENTORY</small>
-          <strong>Stock Service</strong>
-          <span>Redis · DECRBY</span>
-        </div>
-        <div className="flash-pulse">REQUESTS → RESERVE → PERSIST</div>
       </div>
     </div>
   );
 }
 
 export function FluxVisual() {
+  const reduced = useReducedMotion();
+
   return (
     <div
-      className="visual-frame flux-visual"
+      className="blueprint-frame visual-flux"
       role="img"
-      aria-label="Flux architecture: passenger and rider React Native apps connect to Spring Boot API; bid acceptance uses PESSIMISTIC_WRITE locking; events delivered via STOMP and FCM; deployed to AWS EC2 via GitHub Actions"
+      aria-label="Flux mobility platform diagram: route geometry from pickup A to dropoff B, competing rider bids serialized through PostgreSQL PESSIMISTIC_WRITE row locking, delivered over STOMP and FCM"
     >
-      <div className="visual-topbar">
-        <span>FLUX / RIDE FLOW</span>
-        <span>SPRING BOOT · AWS EC2</span>
+      <div className="blueprint-bar">
+        <div className="bar-dots" aria-hidden="true">
+          <span />
+          <span />
+          <span />
+        </div>
+        <span className="bar-title">FLUX // ROUTE &amp; BID SERIALIZATION</span>
+        <span className="bar-tag tag-cyan">~60 ENDPOINTS · EC2</span>
       </div>
-      <div className="flux-map">
-        <div className="map-road road-one" />
-        <div className="map-road road-two" />
-        <div className="map-road road-three" />
-        <div className="map-route" />
-        <span className="map-pin pin-a">A</span>
-        <span className="map-pin pin-b">B</span>
-        <span className="map-rider rider-a">↗</span>
-        <span className="map-rider rider-b">↗</span>
-        <div className="map-card">
-          <span>RIDE REQUEST</span>
-          <strong>Passenger → Rider</strong>
-          <small>PESSIMISTIC_WRITE locking</small>
-          <div>
-            <i />
-            <i />
-            <i />
-            <i />
-          </div>
+
+      <div className="fx-map-stage">
+        <svg className="fx-map-svg" viewBox="0 0 460 230" aria-hidden="true">
+          <defs>
+            <linearGradient id="fx-route-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#C6FF4D" />
+              <stop offset="100%" stopColor="#55D9F5" />
+            </linearGradient>
+          </defs>
+
+          {/* Urban topographic grid lines */}
+          <path
+            d="M0 58 H460 M0 116 H460 M0 174 H460 M92 0 V230 M184 0 V230 M276 0 V230 M368 0 V230"
+            stroke="rgba(166, 176, 186, 0.08)"
+            strokeWidth="1"
+          />
+          <path
+            d="M28 192 L162 44 L318 96 L432 28"
+            fill="none"
+            stroke="rgba(166, 176, 186, 0.14)"
+            strokeWidth="1"
+            strokeDasharray="3 6"
+          />
+
+          {/* Primary ride route curve */}
+          <path
+            id="fx-main-route"
+            d="M 64 172 C 138 164, 152 68, 246 84 C 314 96, 336 52, 396 58"
+            fill="none"
+            stroke="url(#fx-route-grad)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          {!reduced && (
+            <circle r="4.5" fill="#C6FF4D">
+              <animateMotion
+                dur="3.4s"
+                repeatCount="indefinite"
+                path="M 64 172 C 138 164, 152 68, 246 84 C 314 96, 336 52, 396 58"
+              />
+            </circle>
+          )}
+
+          {/* Competing rider vectors converging toward pickup */}
+          <path
+            d="M 142 204 L 64 172"
+            stroke="rgba(85, 217, 245, 0.45)"
+            strokeDasharray="3 4"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M 118 96 L 64 172"
+            stroke="rgba(85, 217, 245, 0.45)"
+            strokeDasharray="3 4"
+            strokeWidth="1.2"
+          />
+
+          {/* Pickup & Dropoff markers */}
+          <circle cx="64" cy="172" r="14" fill="rgba(198, 255, 77, 0.14)" stroke="#C6FF4D" />
+          <circle cx="64" cy="172" r="4.5" fill="#C6FF4D" />
+
+          <circle cx="396" cy="58" r="14" fill="rgba(85, 217, 245, 0.14)" stroke="#55D9F5" />
+          <circle cx="396" cy="58" r="4.5" fill="#55D9F5" />
+
+          {/* Rider nodes */}
+          <circle cx="142" cy="204" r="4" fill="#55D9F5" />
+          <circle cx="118" cy="96" r="4" fill="#55D9F5" />
+        </svg>
+
+        <div className="fx-lock-card">
+          <span className="fx-lock-tag">TRANSACTIONAL GATE</span>
+          <strong>PESSIMISTIC_WRITE</strong>
+          <small>Serializes competing rider bid acceptance in PostgreSQL</small>
         </div>
       </div>
-      <div className="flux-flow">
-        <span>01 REQUEST</span>
-        <b>→</b>
-        <span>02 BIDS</span>
-        <b>→</b>
-        <span>03 LOCK</span>
-        <b>→</b>
-        <span>04 TRACK</span>
+
+      <div className="fx-pipeline-strip" aria-hidden="true">
+        <span>01 OTP + JWT</span>
+        <i>→</i>
+        <span>02 BID STREAM</span>
+        <i>→</i>
+        <span>03 ROW LOCK</span>
+        <i>→</i>
+        <span>04 STOMP / FCM</span>
       </div>
     </div>
   );
