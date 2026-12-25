@@ -691,7 +691,7 @@ export const techEcosystem: TechDomain[] = [
 export const achievements: Achievement[] = [
   {
     title: 'LeetCode Knight',
-    detail: 'Contest rating 1939 · 600+ problems solved',
+    detail: 'Contest rating 1987 · 700+ problems solved',
     category: 'ALGORITHMS',
     url: 'https://leetcode.com/u/Gaurav598',
   },
