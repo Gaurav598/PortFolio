@@ -126,7 +126,7 @@ export const intelligenceNodes: IntelligenceNode[] = [
     angle: -30,
     tone: 'cyan',
     description:
-      'Service decomposition, Yjs CRDT synchronization, atomic Redis DECRBY/INCRBY reservations, rate limiting, and explicit failure reasoning.',
+      'Service decomposition, Yjs CRDT synchronization, atomic Redis Lua reservations at 15k+ RPS, single-use sync tickets, and explicit failure reasoning.',
     anchors: ['FlashFlow', 'CollabCode', 'Apache Beam'],
     targetSection: '#projects',
   },
@@ -200,7 +200,7 @@ export const engineeringPillars: EngineeringPillar[] = [
       'Designing services that isolate failure domains, protect shared state under contention, and stay understandable as complexity grows.',
     focusPoints: [
       'Per-tree workspace isolation and embedded adjacency lists in MongoDB',
-      'Redis caching layers, 30 req/min rate limiting, and atomic DECRBY/INCRBY reservations',
+      'Redis caching layers, single-use WebSocket tickets, and atomic Lua + Streams reservations',
       'Relational concurrency with PostgreSQL PESSIMISTIC_WRITE row locking',
     ],
     proof: 'FamilyShell LLP · FlashFlow · Flux',

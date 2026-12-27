@@ -173,7 +173,7 @@ export function CodeCollabVisual() {
         </div>
         <div>
           <small>DOMAIN &amp; EXEC PLANE</small>
-          <strong>Spring Boot · OAuth2 · Redis 30 req/min</strong>
+          <strong>Spring Boot · OAuth2 · 7-runtime exec</strong>
         </div>
       </div>
     </div>
@@ -196,7 +196,7 @@ export function FlashFlowVisual() {
           <span />
         </div>
         <span className="bar-title">FLASHFLOW // SERVICE TOPOLOGY</span>
-        <span className="bar-tag tag-lime">4 SERVICES · K8S HPA</span>
+        <span className="bar-tag tag-lime">15K RPS · K8S HPA</span>
       </div>
 
       <div className="ff-canvas">
@@ -261,8 +261,8 @@ export function FlashFlowVisual() {
           <div className="ff-box ff-box-redis">
             <div>
               <small>04 // INVENTORY CONTENTION</small>
-              <strong>Stock Service · Redis DECRBY / INCRBY</strong>
-              <span>Atomic reservation + INCRBY correction rejecting over-subscription</span>
+              <strong>Stock Service · Redis Lua + Streams</strong>
+              <span>Atomic EVALSHA reservation, batched bulkWrite, zero oversell</span>
             </div>
             <div className="ff-k8s-pills">
               <span>CPU HPA</span>
