@@ -17,7 +17,7 @@ The site uses Vite, React, Framer Motion, and handwritten CSS. All project, cont
 ## Content sources
 
 - [GitHub profile README](https://github.com/Gaurav598/Gaurav598) for the stated student focus and self-reported practice counts.
-- [CodeCollab](https://github.com/Gaurav598/CodeCollab) for Monaco/Yjs, its sync service, Spring Boot APIs, Redis, and MongoDB.
+- [CollabCode](https://github.com/Gaurav598/CollabCode) for Monaco/Yjs, its sync service, Spring Boot APIs, Redis, and MongoDB.
 - [Flux](https://github.com/Gaurav598/Flux) for passenger/rider apps, bidding, ride lifecycle, PostgreSQL, and WebSocket messaging. Its Redis configuration is present, but the portfolio does not claim Redis-powered application behavior.
 - [FlashFlow](https://github.com/Gaurav598/FlashFlow-Distributed-Engine) for the gateway, auth, order, and stock services, Redis counter, MongoDB, Docker, and Kubernetes manifests. The case study explicitly states the current reservation and persistence trade-offs.
 - The six upstream pull requests linked in `src/data/portfolio.ts`; their statuses were checked on **9 October 2026**. Review them again when updating the site.

@@ -80,7 +80,7 @@ export function NeuraSWEVisual() {
 
         <div className="ns-footer-row">
           <div className="ns-sandbox-pill">
-            <small>TEST GATE · ~77 PYTEST</small>
+            <small>TEST GATE · 100+ PYTEST</small>
             <strong>Docker Sandbox → PR</strong>
           </div>
           <div className="ns-stream-pill">
@@ -100,7 +100,7 @@ export function CodeCollabVisual() {
     <div
       className="blueprint-frame visual-codecollab"
       role="img"
-      aria-label="CodeCollab collaborative editor schematic: Monaco Editor bound to Yjs CRDT syncing via Node.js WebSocket and Redis Pub/Sub alongside Spring Boot API, MongoDB, and WebRTC media"
+      aria-label="CollabCode collaborative editor schematic: Monaco Editor bound to Yjs CRDT syncing via Node.js WebSocket and Redis Pub/Sub alongside Spring Boot API, MongoDB, and WebRTC media"
     >
       <div className="blueprint-bar">
         <div className="bar-dots" aria-hidden="true">
@@ -108,8 +108,8 @@ export function CodeCollabVisual() {
           <span />
           <span />
         </div>
-        <span className="bar-title">CODECOLLAB // CRDT WORKSPACE</span>
-        <span className="bar-tag tag-lime">YJS · WEBRTC · REDIS</span>
+        <span className="bar-title">COLLABCODE // CRDT WORKSPACE</span>
+        <span className="bar-tag tag-lime">YJS · WEBRTC · AI DIFF</span>
       </div>
 
       <div className="cc-workbench">
@@ -291,7 +291,7 @@ export function FluxVisual() {
           <span />
         </div>
         <span className="bar-title">FLUX // ROUTE &amp; BID SERIALIZATION</span>
-        <span className="bar-tag tag-cyan">~60 ENDPOINTS · EC2</span>
+        <span className="bar-tag tag-cyan">80+ ENDPOINTS · EC2</span>
       </div>
 
       <div className="fx-map-stage">

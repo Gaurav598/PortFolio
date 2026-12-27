@@ -115,7 +115,7 @@ export const intelligenceNodes: IntelligenceNode[] = [
     tone: 'lime',
     description:
       'Transactional APIs, concurrency control, data isolation, and domain boundaries across Spring Boot, FastAPI, and Node.js.',
-    anchors: ['FamilyShell LLP', 'CodeCollab', 'Flux API'],
+    anchors: ['FamilyShell LLP', 'CollabCode', 'Flux API'],
     targetSection: '#experience',
   },
   {
@@ -127,7 +127,7 @@ export const intelligenceNodes: IntelligenceNode[] = [
     tone: 'cyan',
     description:
       'Service decomposition, Yjs CRDT synchronization, atomic Redis DECRBY/INCRBY reservations, rate limiting, and explicit failure reasoning.',
-    anchors: ['FlashFlow', 'CodeCollab', 'Apache Beam'],
+    anchors: ['FlashFlow', 'CollabCode', 'Apache Beam'],
     targetSection: '#projects',
   },
   {
@@ -163,7 +163,7 @@ export const intelligenceNodes: IntelligenceNode[] = [
     tone: 'lime',
     description:
       'End-to-end clients in React, Next.js, React Native, and Flutter (BLoC) paired with Monaco Editor, WebSockets, STOMP, and WebRTC.',
-    anchors: ['CodeCollab IDE', 'FamilyShell BLoC', 'Flux Mobile'],
+    anchors: ['CollabCode IDE', 'FamilyShell BLoC', 'Flux Mobile'],
     targetSection: '#projects',
   },
   {
@@ -191,7 +191,7 @@ export const engineeringPillars: EngineeringPillar[] = [
       'Make concurrency constraints explicit via row locks, versioned docs, or transactions',
       'Document architectural trade-offs honestly alongside the implementation',
     ],
-    proof: 'CodeCollab · FlashFlow · Flux',
+    proof: 'CollabCode · FlashFlow · Flux',
   },
   {
     code: '02',
@@ -215,7 +215,7 @@ export const engineeringPillars: EngineeringPillar[] = [
       'Python AST chunking into ChromaDB to preserve function and class boundaries',
       'Multi-provider LLM failover across Gemini, Groq, OpenRouter & Ollama with key rotation and 429 cooldown',
     ],
-    proof: 'NeuraSWE · ~77 pytest CI tests · OCI & Agentic AI',
+    proof: 'NeuraSWE · 100+ pytest CI tests · OCI & Agentic AI',
   },
   {
     code: '04',
@@ -291,35 +291,37 @@ export const projects: Project[] = [
     category: 'AI ENGINEERING',
     eyebrow: 'Autonomous AI software-engineering agent',
     summary:
-      'A framework-free ReAct agent (10 tools, no LangChain) that turns GitHub issues and Jira tickets into sandboxed Docker runs and opens pull requests only after tests pass.',
+      'A framework-free ReAct agent (10 tools, no LangChain) that turns GitHub issues and Jira tickets into sandboxed Docker runs, streams every reasoning step to a live React dashboard, and opens pull requests only after tests pass.',
     problem:
-      'Software engineering agents need reliable code understanding, safe execution, and integration with the ticket workflows engineers already use — without coupling tightly to a single LLM provider or opaque framework.',
+      'Software engineering agents need reliable code understanding, safe execution, and integration with the ticket workflows engineers already use — without coupling tightly to a single LLM provider or opaque framework, and with every step observable.',
     solution:
-      'A framework-free ReAct loop drives 10 tools across FastAPI, Redis/arq, and Socket.IO: RAG code search backed by Python AST chunking and ChromaDB, resource-limited Docker execution sandboxes, file editing, test runners that gate PR creation, and GitHub/Jira webhooks. Multi-provider LLM failover routes across Gemini, Groq, OpenRouter, and Ollama with API key rotation and 429 cooldown handling, backed by ~77 pytest tests in CI.',
+      'A framework-free ReAct loop drives 10 tools across FastAPI, Redis/arq, and Socket.IO: RAG code search backed by Python AST chunking and ChromaDB, resource-limited Docker sandboxes, file editing, test runners that gate PR creation, and GitHub/Jira webhooks. Multi-provider LLM failover routes across Gemini, Groq, OpenRouter, and Ollama with key rotation and 429 cooldown. A redesigned React dashboard (light/dark aurora-glass theme, analytics charts, trajectory tracking, reasoning timeline, run controls) shows tool calls, diffs, tests, and generated PR descriptions live, backed by 100+ pytest tests in CI.',
     architecture: [
       'GitHub Issues / Jira webhooks → job intake → Redis/arq queue + Socket.IO stream',
-      'Framework-free ReAct loop (10 tools, no LangChain) → test-gated PR output',
-      'RAG code search: Python AST chunking → ChromaDB vector retrieval',
+      'Framework-free ReAct loop (10 tools, no LangChain) → test-gated PR output with generated PR description',
+      'RAG code search: Python AST chunking → ChromaDB vector retrieval (Ollama embeddings)',
       'Multi-provider LLM failover (Gemini, Groq, OpenRouter, Ollama) with key rotation & 429 cooldown',
+      'React dashboard: live run trace, trajectory & analytics charts, stop/delete/bulk-clean run controls',
     ],
     decisions: [
       'Build the ReAct loop without LangChain to keep control flow, retries, and tool dispatch explicit and testable.',
       'Gate pull request creation behind passing test execution inside resource-limited Docker sandboxes.',
       'Use Python AST chunking for ChromaDB indexing so function and class boundaries stay intact in retrieval.',
-      'Implement multi-provider LLM failover (Gemini, Groq, OpenRouter, Ollama) with key rotation and 429 cooldown.',
-      'Maintain ~77 pytest tests in CI alongside Socket.IO live progress streaming.',
+      'Implement multi-provider LLM failover with key rotation and 429 cooldown instead of binding to one vendor.',
+      'Stream the full trajectory over Socket.IO so every reasoning step, tool call, and observation is auditable.',
     ],
     capabilities: [
       '10-tool ReAct (no LangChain)',
       'AST-chunked ChromaDB RAG',
       '4-provider LLM failover + 429 cooldown',
       'Test-gated Docker sandbox',
-      '~77 pytest CI tests',
+      'Live dashboard + trajectory analytics',
+      '100+ pytest tests in CI',
     ],
     tradeoff:
       'Building the agent loop from scratch requires more code than using a framework but yields full control over retry logic, tool dispatch, and error surfaces. Docker cold-start adds latency to execution tasks. Autonomy claims are strictly scoped to what the repository source demonstrates.',
     result:
-      'The repository contains the framework-free ReAct engine, all 10 tools, Python AST RAG pipeline, Docker execution harness, multi-provider LLM failover with key rotation and 429 cooldown, webhook handlers, and ~77 pytest tests running in CI.',
+      'The repository contains the framework-free ReAct engine, all 10 tools, the Python AST RAG pipeline, Docker execution harness, multi-provider LLM failover, GitHub/Jira webhook handlers, a modernized light/dark React dashboard with analytics and trajectory views, and 100+ pytest tests running in CI.',
     stack: [
       'Python',
       'FastAPI',
@@ -337,38 +339,41 @@ export const projects: Project[] = [
   {
     id: 'codecollab',
     number: '02',
-    name: 'CodeCollab',
+    name: 'CollabCode',
     category: 'COLLABORATIVE SYSTEMS',
-    eyebrow: 'Real-time collaborative development environment',
+    eyebrow: 'AI-powered real-time collaborative IDE',
     summary:
-      'A multi-file collaborative coding workspace where Monaco and Yjs CRDT documents sync over a dedicated Node.js WebSocket service, paired with WebRTC audio/video, STOMP chat, room RBAC, and a Redis rate-limited code-execution API.',
+      'A browser-based multi-file IDE where Monaco and Yjs CRDT documents sync over an authenticated Node.js WebSocket service with durable MongoDB snapshots, plus WebRTC audio/video, STOMP chat, Spotlight follow mode, code-history restore, AI inline diffs, and a bundled 7-language Docker execution service with an interactive PTY terminal.',
     problem:
-      'Shared multi-file coding sessions need responsive edit propagation without routing every keystroke through the application API, while still enforcing OAuth2 security, room roles, and abuse protection on code execution.',
+      'Shared multi-file coding sessions need responsive edit propagation without routing every keystroke through the application API, while still enforcing room roles, authenticated realtime channels, durable recovery, and abuse protection on code execution.',
     solution:
-      'A Next.js workspace binds Monaco to Yjs (CRDT) over a dedicated Node.js WebSocket sync service with Redis Pub/Sub fan-out. Spring Boot owns rooms, file persistence, STOMP chat, Google/GitHub OAuth2 and JWT authentication, and room RBAC. WebRTC adds audio/video/screen sharing, while a code-execution API enforces Redis rate limiting (30 req/min per user) and packages cleanly with Docker Compose.',
+      'A Next.js workspace binds Monaco to Yjs over a dedicated sync service using 30-second single-use WebSocket tickets, with Redis Pub/Sub fan-out and MongoDB-backed versioned snapshots as the durable authority. Spring Boot owns rooms, file persistence, STOMP chat, email/Google/GitHub auth with short-lived JWTs and HttpOnly refresh cookies, and owner/editor/viewer RBAC. On top: Follow-me/Spotlight mode, Code History with split/inline diff and 1-click CRDT restore, GitHub repo import/push, AI autocomplete with Accept/Reject inline diff preview, and a hardened local execution service (non-root, cap_drop ALL, resource caps) running C, C++, Java, Python, JavaScript, TypeScript, and Go in a real-time PTY terminal.',
     architecture: [
-      'Monaco + Yjs CRDT in Next.js → dedicated Node.js WebSocket sync service ↔ Redis Pub/Sub',
-      'Spring Boot API: rooms, file storage, STOMP chat, Google/GitHub OAuth2, JWT & room RBAC',
-      'Code-execution API in isolated containers protected by Redis rate limiting (30 req/min/user)',
-      'WebRTC audio/video/screen sharing + Docker Compose deployment',
+      'Monaco + Yjs CRDT in Next.js → authenticated Node.js sync service (single-use WS tickets) ↔ Redis Pub/Sub',
+      'MongoDB versioned Yjs snapshots (compare-and-swap) as durable authority; Redis for live convergence & recovery',
+      'Spring Boot API: rooms, files, STOMP chat, OAuth2/JWT, owner/editor/viewer RBAC, AI & execution gateways',
+      'Hardened execution-service: 7 runtimes, interactive PTY terminal, non-root + resource caps',
+      'WebRTC mic/camera/screen mesh with authenticated signaling · Docker Compose (6 services)',
     ],
     decisions: [
       'Separate the high-frequency CRDT edit channel from the Spring Boot domain API so sync scales independently.',
-      'Adopt Yjs CRDT for conflict-free multi-file concurrent editing without operational transformation.',
-      'Secure sessions with Google/GitHub OAuth2 and JWT, paired with role-based room authorization.',
-      'Protect the container code-execution endpoint using Redis rate limiting at 30 req/min per user.',
+      'Treat MongoDB as the durable document authority and Redis as live-convergence only, never as the commit.',
+      'Replace long-lived JWTs in sync URLs with 30-second single-use WebSocket tickets scoped to user, room, and file.',
+      'Report honest sync states (connecting, syncing, live, offline) rather than claiming per-edit durable acknowledgement.',
+      'Bundle a locally hardened execution service and document that untrusted multi-tenant traffic needs a VM-grade sandbox.',
     ],
     capabilities: [
       'Monaco + Yjs CRDT sync',
-      'Google/GitHub OAuth2 & JWT',
-      'Redis rate limit (30 req/min)',
-      'WebRTC audio/video & STOMP chat',
-      'Docker Compose deployment',
+      'Spotlight follow mode & Code History restore',
+      'AI inline diff preview (Accept/Reject)',
+      '7-language PTY execution service',
+      'GitHub import/push & OAuth2/JWT',
+      'WebRTC + STOMP chat',
     ],
     tradeoff:
-      'Splitting the sync service from the Spring Boot API introduces cross-service coordination overhead. File persistence is eventually consistent with live edits; no synthetic latency benchmarks are claimed here.',
+      'Splitting the sync service from the Spring Boot API adds cross-service coordination overhead. The Live indicator reflects Yjs convergence, not a per-edit MongoDB acknowledgement, WebRTC stays a small-room mesh, and the bundled execution service is hardened for local/demo use rather than VM-level isolation. No synthetic latency benchmarks are claimed.',
     result:
-      'The repository includes the multi-file Monaco + Yjs binding, remote cursors and presence, Google/GitHub OAuth2 + JWT auth, room RBAC, STOMP chat, WebRTC media, Redis rate-limited execution API, and Docker Compose setup.',
+      'The repository ships the Next.js/Monaco/Yjs workspace, authenticated sync service with durable snapshots, Spring Boot backend, 7-runtime execution service, Docker Compose stack, and an automated test suite (JUnit, Vitest, node:test, Playwright two-browser spec) wired into CI.',
     stack: [
       'Next.js',
       'TypeScript',
@@ -382,44 +387,57 @@ export const projects: Project[] = [
       'OAuth2',
       'Docker Compose',
     ],
-    repository: 'https://github.com/Gaurav598/CodeCollab',
+    repository: 'https://github.com/Gaurav598/CollabCode',
   },
   {
     id: 'flashflow',
     number: '03',
     name: 'FlashFlow',
     category: 'DISTRIBUTED BACKEND',
-    eyebrow: 'Distributed flash sale & inventory reservation engine',
+    eyebrow: 'High-throughput distributed flash-sale engine',
     summary:
-      'Four Node.js microservices (API Gateway, Auth, Order, Stock) with gateway-level JWT verification, atomic Redis DECRBY reservation with INCRBY correction, Docker & Kubernetes (NGINX Ingress, HPAs), and k6 load testing.',
+      'A dual-mode flash-sale engine: a recoverable sync reservation saga and an async Redis Lua + Streams fast path that sustained 15,377 RPS (600,000 requests, p95 24.4 ms, 0% errors, zero overselling) behind an Nginx load balancer, with a waiting room, circuit breakers, and full observability.',
     problem:
-      'Over-subscribed flash-sale bursts compete for a small inventory pool while authentication and order writes place distinct demands on the backend. A single monolith cannot isolate these failure domains or scale bottlenecks independently.',
+      'Over-subscribed flash-sale bursts compete for a small inventory pool while authentication, order writes, and payments place distinct demands on the backend. A single monolith cannot isolate failure domains, guarantee zero overselling, or scale the hot path independently.',
     solution:
-      'An Express API Gateway validates JWTs at the edge and routes traffic to Auth, Order, and Stock services. Redis holds the inventory counter while MongoDB stores users and orders. The Stock service rejects over-subscribed requests using atomic Redis DECRBY reservations paired with INCRBY compensation on underflow. Packaged with Docker, Kubernetes Deployments, NGINX Ingress, CPU-based HPAs, and k6 load-test scenarios.',
+      'Node.js microservices (API Gateway, Auth, Order, Stock) sit behind Nginx with 6 gateway replicas. The sync mode runs a lease-fenced reservation saga with a MongoDB transactional outbox into Redis Streams. The fast path executes a single-RTT Redis Lua EVALSHA that enforces idempotency, sale windows, per-user caps, waiting-room passes, and atomic available→sold transitions, then a consumer group persists orders in 500-item MongoDB bulkWrite batches. Add a FIFO virtual waiting room, 3-state circuit breakers, Jaeger/Prometheus/Grafana observability, an admin-gated control dashboard with a bundled k6 40k-user load engine, and Kubernetes manifests with HPAs.',
     architecture: [
-      'NGINX Ingress → Express API Gateway (edge JWT verification) → Auth / Order',
-      'Order Service → Stock Service → atomic Redis DECRBY reservation & INCRBY correction',
-      'Auth & Order Services → MongoDB persistence (isolated from inventory counter)',
-      'Docker + Kubernetes Deployments, NGINX Ingress & CPU-based HPAs; load-tested with k6',
+      'Nginx (least_conn, 6× api-gateway) → edge JWT verification → Auth / Order / Stock services',
+      'Fast path: single Redis Lua EVALSHA (idempotency + rules + queue + stock + XADD) → 202 Accepted → Streams consumer → MongoDB bulkWrite',
+      'Sync path: Mongo intent → Redis reserve + confirm → transactional outbox → Redis Streams → async payment worker',
+      'FIFO waiting room, sale scheduler rules, and 3-state circuit breakers (closed / half_open / open)',
+      'OpenTelemetry → Jaeger, Prometheus, Grafana · Docker Compose, Kubernetes + NGINX Ingress + HPAs · k6 + chaos drills',
     ],
     decisions: [
-      'Isolate API Gateway, Auth, Order, and Stock workloads into four Node.js microservices for independent scaling.',
-      'Verify JWTs at the gateway layer so downstream microservices do not duplicate authentication logic.',
-      'Use atomic Redis DECRBY for reservation and INCRBY correction to reject over-subscribed requests cleanly.',
-      'Exercise the reservation path under concurrency with k6 scripts and Kubernetes HPA manifests.',
+      'Offer a dual-mode engine (sync saga vs. async fast path) sharing one Redis inventory and idempotency keyspace.',
+      'Collapse reservation rules into one atomic Lua script so oversell is impossible by construction on the hot path.',
+      'Persist fast-path orders through Redis Streams and batched bulkWrite to keep MongoDB off the request path.',
+      'Use a transactional outbox and lease-fenced recovery so a crash mid-saga never strands a payment.',
+      'Document benchmark scope honestly: single-workstation runs, with Redis/Mongo topology called out for production.',
     ],
     capabilities: [
-      '4 Node.js microservices',
-      'Gateway JWT verification',
-      'Redis DECRBY + INCRBY correction',
-      'Kubernetes + NGINX + HPAs',
-      'k6 load-test scenarios',
+      '15,377 RPS · p95 24.4 ms · 0 oversell',
+      'Redis Lua + Streams fast path',
+      'Waiting room & circuit breakers',
+      'Jaeger / Prometheus / Grafana',
+      'Kubernetes + HPAs + k6 + chaos tests',
     ],
     tradeoff:
-      'The stock decrement and order write occur across two separate services rather than a distributed transaction: a reservation can succeed while the MongoDB write fails. This limitation is documented explicitly; no unverified throughput figure is claimed here.',
+      'Benchmarks come from a single local workstation with single-node Redis (appendfsync everysec); production throughput depends on cross-AZ latency, Redis Cluster/Sentinel, and MongoDB replica sizing. The fast path acknowledges with 202 before MongoDB persistence, trading immediate durability for throughput, while the sync saga remains available for strict commits.',
     result:
-      'The source includes all four microservices, gateway JWT auth, Redis DECRBY/INCRBY reservation logic, Dockerfiles, Kubernetes & NGINX Ingress manifests, CPU-based HPAs, and k6 load-test scripts.',
-    stack: ['Node.js', 'Express', 'Redis', 'MongoDB', 'Docker', 'Kubernetes', 'NGINX', 'k6'],
+      'The repository includes all services, both engine modes, Lua scripts, the waiting room and breakers, observability stack, admin dashboard with k6 engine, Kubernetes manifests, a 10-test real-Redis concurrency suite, E2E and 5 chaos drills, and GitHub Actions CI with Trivy scanning.',
+    stack: [
+      'Node.js',
+      'Express',
+      'Redis',
+      'MongoDB',
+      'Docker',
+      'Kubernetes',
+      'NGINX',
+      'k6',
+      'Prometheus',
+      'Jaeger',
+    ],
     repository: 'https://github.com/Gaurav598/FlashFlow-Distributed-Engine',
   },
   {
@@ -429,40 +447,44 @@ export const projects: Project[] = [
     category: 'MOBILITY & REAL-TIME',
     eyebrow: 'Ride-hailing platform & transactional bidding backend',
     summary:
-      'A multi-client ride-hailing architecture featuring separate passenger and rider React Native apps, a Spring Boot backend (~60 endpoints), row-locked bid acceptance, STOMP/FCM events, and AWS EC2 CI/CD.',
+      'A multi-client ride-hailing platform with separate passenger and rider React Native apps, a React admin dashboard, and a Spring Boot backend (80+ endpoints) featuring row-locked bid acceptance, a booking state machine, native STOMP + FCM realtime, rider wallets, and AWS EC2 CI/CD.',
     problem:
-      'A ride marketplace must coordinate passenger requests, competing rider bids, serialized acceptance under concurrency, and live ride state transitions across distinct mobile roles.',
+      'A ride marketplace must coordinate passenger requests, competing rider bids, serialized acceptance under concurrency, and live ride state across distinct mobile roles — while keeping realtime delivery an accelerator, not the source of truth.',
     solution:
-      'Spring Boot and PostgreSQL power ~60 endpoints across passenger, rider, and admin roles. Firebase phone OTP handles initial auth with JWT access/refresh tokens thereafter. Bid acceptance uses PostgreSQL PESSIMISTIC_WRITE row locking to serialize competing accepts. STOMP and Firebase Cloud Messaging deliver real-time events across separate passenger and rider React Native apps and a React admin dashboard. GitHub Actions builds and deploys Docker images to AWS EC2.',
+      'Spring Boot and PostgreSQL expose 80+ role-scoped endpoints. Firebase phone OTP (server-verified identity) leads to JWT access/refresh tokens with enforced token types. Bid acceptance uses PostgreSQL PESSIMISTIC_WRITE locks with ordered row locking and a booking state machine. Booking and rider-location events publish after transaction commit over native STOMP (/ws-native) with versioned IDs for duplicate/out-of-order suppression; mobile clients use heartbeats, jittered exponential reconnect, and REST reconciliation. Recent work added System/Light/Dark themes across web and mobile, an offline zoomable India map, live rider-status sync, and 85/15 ride-split wallets with withdrawals.',
     architecture: [
-      'Passenger & Rider React Native apps + React admin → Spring Boot API (~60 endpoints)',
-      'Auth layer: Firebase phone OTP → JWT access & refresh token lifecycle',
-      'PostgreSQL PESSIMISTIC_WRITE row locking → serialized bid acceptance',
-      'STOMP in-app messaging + FCM push notifications · GitHub Actions → Docker Hub → AWS EC2',
+      'Passenger & Rider React Native apps + React admin → Spring Boot modular monolith (80+ endpoints)',
+      'Auth: Firebase phone OTP (server-verified) → JWT access & refresh tokens with enforced token types',
+      'PostgreSQL PESSIMISTIC_WRITE row locks + booking state machine → serialized bid acceptance',
+      'Post-commit STOMP events (versioned) + FCM push; clients reconcile via REST after reconnect',
+      'Wallets with 85/15 ride split & withdrawals · GitHub Actions → Docker Hub → AWS EC2',
     ],
     decisions: [
-      'Separate passenger and rider journeys into dedicated React Native apps to eliminate role-switching complexity.',
-      'Apply PostgreSQL PESSIMISTIC_WRITE row locking during bid acceptance so concurrent accepts serialize cleanly.',
-      'Decouple Firebase OTP and JWT authentication from core ride state logic so the auth boundary stays replaceable.',
-      'Pair STOMP for active in-app events with FCM for background delivery across both app states.',
+      'Keep a modular Spring Boot monolith — no microservice split was justified by the workload.',
+      'Treat realtime as an acceleration path; authoritative state is reconciled through REST on every reconnect.',
+      'Publish STOMP events only after transaction commit, carrying booking versions to drop duplicates and stale updates.',
+      'Derive the phone identity from the verified Firebase token and reject mismatching client claims.',
+      'Separate passenger and rider journeys into dedicated React Native apps to remove role-switching complexity.',
     ],
     capabilities: [
-      '~60 role-scoped endpoints',
-      'PESSIMISTIC_WRITE locking',
-      'STOMP + FCM real-time',
-      'Dual React Native apps',
+      '80+ role-scoped endpoints',
+      'PESSIMISTIC_WRITE + booking state machine',
+      'Post-commit STOMP + FCM realtime',
+      'System / Light / Dark themes',
+      '85/15 ride-split wallets',
       'AWS EC2 CI/CD pipeline',
     ],
     tradeoff:
-      'Built as a demo/learning platform with documented production gaps — no live payments or commercial operation is claimed. PESSIMISTIC_WRITE guarantees correctness under concurrent accepts at the cost of higher contention under extreme write volume.',
+      'Built as a demo/learning platform with documented production gaps — the simple STOMP broker is single-instance, payments are free/demo subscriptions, and no commercial operation is claimed. PESSIMISTIC_WRITE guarantees correctness under concurrent accepts at the cost of higher contention under extreme write volume.',
     result:
-      'The repository contains passenger and rider mobile screens, Spring Boot APIs, row-locked bid acceptance, STOMP/FCM integration, map/location endpoints, admin UI, and GitHub Actions EC2 deployment workflow.',
+      'The repository contains passenger and rider mobile apps, Spring Boot APIs with PostgreSQL concurrency tests, row-locked bid acceptance, native STOMP/FCM integration, offline map support, wallets, an admin dashboard, and a GitHub Actions EC2 deployment workflow, documented in architecture, API, and engineering-upgrade reports.',
     stack: [
       'Spring Boot',
       'PostgreSQL',
       'React Native',
       'React',
       'Firebase',
+      'STOMP',
       'Docker',
       'GitHub Actions',
       'AWS EC2',
@@ -604,7 +626,7 @@ export const techEcosystem: TechDomain[] = [
     title: 'Languages',
     subtitle: 'Systems, backend services & web clients',
     items: ['Java', 'Python', 'JavaScript', 'TypeScript', 'Go', 'C++', 'SQL'],
-    appliedIn: ['Kubernetes (Go)', 'Apache Beam (Python)', 'Flux (Java)', 'CodeCollab (TS/JS)'],
+    appliedIn: ['Kubernetes (Go)', 'Apache Beam (Python)', 'Flux (Java)', 'CollabCode (TS/JS)'],
   },
   {
     id: 'backend',
@@ -622,7 +644,7 @@ export const techEcosystem: TechDomain[] = [
       'STOMP',
       'OAuth2 / JWT',
     ],
-    appliedIn: ['FamilyShell LLP', 'CodeCollab', 'FlashFlow', 'Flux', 'NeuraSWE'],
+    appliedIn: ['FamilyShell LLP', 'CollabCode', 'FlashFlow', 'Flux', 'NeuraSWE'],
   },
   {
     id: 'frontend',
@@ -630,7 +652,7 @@ export const techEcosystem: TechDomain[] = [
     title: 'Frontend & Mobile',
     subtitle: 'Collaborative editors, web & cross-platform apps',
     items: ['React', 'Next.js', 'React Native', 'Flutter (BLoC)', 'Monaco Editor', 'WebRTC'],
-    appliedIn: ['CodeCollab', 'FamilyShell LLP', 'Flux', 'NeuraSWE'],
+    appliedIn: ['CollabCode', 'FamilyShell LLP', 'Flux', 'NeuraSWE'],
   },
   {
     id: 'databases',
@@ -638,7 +660,7 @@ export const techEcosystem: TechDomain[] = [
     title: 'Databases & Data',
     subtitle: 'Relational locks, document stores, caches & vectors',
     items: ['PostgreSQL', 'MongoDB', 'Redis', 'ChromaDB'],
-    appliedIn: ['Flux', 'FamilyShell LLP', 'FlashFlow', 'CodeCollab', 'NeuraSWE'],
+    appliedIn: ['Flux', 'FamilyShell LLP', 'FlashFlow', 'CollabCode', 'NeuraSWE'],
   },
   {
     id: 'cloud',
@@ -654,7 +676,7 @@ export const techEcosystem: TechDomain[] = [
       'Nginx',
       'k6',
     ],
-    appliedIn: ['FlashFlow', 'CodeCollab', 'Flux', 'NeuraSWE', 'Kubernetes OSS'],
+    appliedIn: ['FlashFlow', 'CollabCode', 'Flux', 'NeuraSWE', 'Kubernetes OSS'],
   },
   {
     id: 'ai',
@@ -684,7 +706,7 @@ export const techEcosystem: TechDomain[] = [
       'Dask',
       'pytest',
     ],
-    appliedIn: ['LeetCode Knight', 'CodeCollab', 'Apache Beam', 'NeuraSWE'],
+    appliedIn: ['LeetCode Knight', 'CollabCode', 'Apache Beam', 'NeuraSWE'],
   },
 ];
 
